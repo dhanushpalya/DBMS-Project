@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mental Health Quiz • HealRoot</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body{
+      margin:0;
+      font-family:'Poppins',sans-serif;
+      background:linear-gradient(120deg, rgba(80,150,255,0.7), rgba(150,220,250,0.7)),
+                 url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      background-blend-mode:soft-light;
+      padding:30px;
+      text-align:center;
+      color:#fff;
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+    }
+
+    h1{
+      font-size:2.6rem;
+      font-weight:700;
+      text-shadow:0 3px 12px rgba(0,0,0,0.35);
+      margin-bottom:10px;
+    }
+
+    h2{
+      font-size:1.6rem;
+      margin-top:10px;
+      opacity:0.9;
+      text-shadow:0 3px 10px rgba(0,0,0,0.25);
+    }
+
+    .instruction-box{
+      max-width:650px;
+      background:rgba(255,255,255,0.2);
+      backdrop-filter:blur(10px);
+      padding:25px 35px;
+      border-radius:18px;
+      margin-top:20px;
+      box-shadow:0 12px 35px rgba(0,0,0,0.35);
+      color:#f8fcff;
+      font-size:1.1rem;
+      line-height:1.6;
+    }
+
+    .btn{
+      margin-top:25px;
+      padding:14px 34px;
+      border:none;
+      border-radius:30px;
+      font-size:1rem;
+      font-weight:600;
+      cursor:pointer;
+      transition:0.3s ease;
+      box-shadow:0 8px 22px rgba(0,0,0,0.25);
+    }
+
+    .start{
+      background:#5aa8ff;
+      color:white;
+    }
+    .start:hover{
+      background:#3e8df0;
+      transform:translateY(-3px);
+    }
+
+    .cancel{
+      background:#ffffff;
+      color:#333;
+      margin-left:12px;
+    }
+    .cancel:hover{
+      background:#e3e3e3;
+      transform:translateY(-3px);
+    }
+
+    @media(max-width:480px){
+      .instruction-box{padding:20px;}
+      h1{font-size:2rem;}
+      h2{font-size:1.3rem;}
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Mental Health Quiz</h1>
+  <h2>Instructions</h2>
+
+  <div class="instruction-box">
+    You will be presented with a series of statements. For each one,
+    choose the option that best reflects how you feel.
+  </div>
+
+  <button class="btn start" onclick="location.href='quiz.html'">Start Quiz</button>
+  <button class="btn cancel" onclick="location.href='index.html'">Cancel</button>
+</body>
+</html>

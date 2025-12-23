@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz Results • HealRoot</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg1:#b7e8f7; --bg2:#e1bee7;
+    --card:#fffffff2; --muted:#546075;
+    --accent:#7cfcc3; --accent2:#ff8fa3;
+  }
+
+  body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(120deg,var(--bg1),var(--bg2));
+    min-height:100vh;
+    padding:28px;
+    overflow-x:hidden;
+    display:block;   /* FIXED: Allows scrolling */
+  }
+
+  /* Bubbles */
+  .bubbles{
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+  }
+  .bubble{
+    position:absolute; border-radius:50%;
+    filter:blur(8px); opacity:.15;
+    animation:rise linear infinite;
+  }
+  .b1{width:240px;height:240px;background:#7cfcc3;left:8%;bottom:-160px;animation-duration:26s}
+  .b2{width:160px;height:160px;background:#ffd7ef;left:70%;bottom:-140px;animation-duration:22s}
+  .b3{width:200px;height:200px;background:#8fe9ff;left:40%;bottom:-200px;animation-duration:30s}
+  @keyframes rise{
+    0%{transform:translateY(0)}
+    50%{transform:translateY(-40vh)}
+    100%{transform:translateY(-80vh)}
+  }
+
+  .wrap{
+    z-index:2;
+    width:100%;
+    max-width:920px;
+    margin:auto;
+  }
+
+  .header{text-align:center;margin-bottom:18px}
+  h1{margin:0;color:#062a2b;font-size:2.2rem;font-weight:700}
+  p.lead{margin:8px 0 18px;color:var(--muted)}
+
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:20px;
+  }
+
+  .card{
+    background:var(--card);
+    padding:20px;
+    border-radius:16px;
+    box-shadow:0 18px 50px rgba(10,20,40,0.08);
+  }
+
+  .axis-title{font-weight:700;margin-bottom:8px;color:#123}
+  .bar-wrap{
+    background:rgba(0,0,0,0.06);
+    border-radius:999px;
+    height:18px;
+    overflow:hidden;
+  }
+  .bar{
+    height:100%;width:0;
+    background:linear-gradient(90deg,var(--accent),var(--accent2));
+    border-radius:999px;
+    transition:width 1s cubic-bezier(.2,.9,.3,1);
+  }
+  .pct{font-weight:700;margin-top:8px;color:#123;font-size:1.1rem}
+  .advice{margin-top:10px;color:#123;font-size:0.95rem}
+
+  /* Buttons */
+  .actions{
+    display:flex;
+    gap:12px;
+    margin-top:24px;
+    justify-content:center;
+    flex-wrap:wrap;
+  }
+  .btn{
+    padding:12px 20px;
+    font-weight:700;
+    border:none;
+    border-radius:999px;
+    cursor:pointer;
+    transition:0.25s;
+  }
+  .primary{
+    background:linear-gradient(90deg,#7cfcc3,#8fe9ff);
+    color:#042a2b;
+    box-shadow:0 8px 20px rgba(0,0,0,0.1);
+  }
+  .primary:hover{transform:translateY(-3px)}
+
+  .ghost{
+    background:#ffffffb5;
+    border:2px solid rgba(0,0,0,0.1);
+    color:#042a2b;
+  }
+
+  .ghost:hover{background:white;transform:translateY(-3px)}
+
+  @media(max-width:600px){
+    h1{font-size:1.7rem}
+  }
+</style>
+</head>
+
+<body>
+
+<!-- Background bubbles -->
+<div class="bubbles">
+  <div class="bubble b1"></div>
+  <div class="bubble b2"></div>
+  <div class="bubble b3"></div>
+</div>
+
+<div class="wrap">
+
+  <div class="header">
+    <h1>Your HealRoot Quiz Results</h1>
+    <p class="lead">These scores help you reflect on your mental and emotional wellbeing.</p>
+  </div>
+
+  <div class="grid">
+
+    <div class="card">
+      <div class="axis-title">Wellbeing (Healthy vs Stressed)</div>
+      <div class="bar-wrap"><div id="barGovt" class="bar"></div></div>
+      <div class="pct">Score: <span id="pctGovt">0%</span></div>
+      <div class="advice" id="adviceGovt"></div>
+    </div>
+
+    <div class="card">
+      <div class="axis-title">Social (Connected vs Isolated)</div>
+      <div class="bar-wrap"><div id="barDipl" class="bar"></div></div>
+      <div class="pct">Score: <span id="pctDipl">0%</span></div>
+      <div class="advice" id="adviceDipl"></div>
+    </div>
+
+    <div class="card">
+      <div class="axis-title">Loneliness (Introvert / Extrovert)</div>
+      <div class="bar-wrap"><div id="barEcon" class="bar"></div></div>
+      <div class="pct">Score: <span id="pctEcon">0%</span></div>
+      <div class="advice" id="adviceEcon"></div>
+    </div>
+
+    <div class="card">
+      <div class="axis-title">Support (Community / Safety)</div>
+      <div class="bar-wrap"><div id="barScty" class="bar"></div></div>
+      <div class="pct">Score: <span id="pctScty">0%</span></div>
+      <div class="advice" id="adviceScty"></div>
+    </div>
+
+  </div>
+
+  <!-- ACTION BUTTONS -->
+  <div class="actions">
+    <button class="btn primary" onclick="window.location='quiz.html'">Retake Quiz</button>
+    <button class="btn primary" onclick="window.location='index.html'">Home</button>
+    <button class="btn ghost" onclick="copyURL()">Copy Results Link</button>
+  </div>
+
+</div>
+
+<script>
+/* Get URL parameters */
+const params = new URLSearchParams(location.search);
+const e = parseFloat(params.get('e') || 50);
+const d = parseFloat(params.get('d') || 50);
+const g = parseFloat(params.get('g') || 50);
+const s = parseFloat(params.get('s') || 50);
+
+/* Animate bars */
+function animateBar(id, pctId, value, adviceFn){
+  const bar = document.getElementById(id);
+  const pct = document.getElementById(pctId);
+  let cur = 0;
+  const speed = Math.max(0.6, value/40);
+
+  const int = setInterval(()=>{
+    cur = Math.min(value, cur + speed);
+    bar.style.width = cur + '%';
+    pct.textContent = cur.toFixed(1) + '%';
+
+    if(cur >= value){
+      clearInterval(int);
+      document.getElementById(pctId.replace('pct','advice')).textContent = adviceFn(value);
+    }
+  }, 12);
+}
+
+/* Advice messages */
+function advWellbeing(v){
+  if(v < 35) return "Focus on rest, gentle routines, and self-care.";
+  if(v < 55) return "You're managing — try adding small wellbeing habits.";
+  return "Great balance — continue your routine.";
+}
+function advSocial(v){
+  if(v < 35) return "Consider reconnecting with someone you trust.";
+  if(v < 55) return "Some connections exist — nurture them.";
+  return "Strong social health — keep it up.";
+}
+function advLonely(v){
+  if(v < 35) return "You may enjoy solitude — balance it with light interaction.";
+  if(v < 55) return "Moderate — maintain both rest and connection.";
+  return "Outgoing — remember to rest!";
+}
+function advSupport(v){
+  if(v < 35) return "Try reaching out to at least one trusted person.";
+  if(v < 55) return "Some support — strengthen those bonds.";
+  return "Great support system — continue nurturing it.";
+}
+
+/* Run animations */
+animateBar("barGovt","pctGovt",g,advWellbeing);
+animateBar("barDipl","pctDipl",d,advSocial);
+animateBar("barEcon","pctEcon",e,advLonely);
+animateBar("barScty","pctScty",s,advSupport);
+
+/* Copy link */
+function copyURL(){
+  navigator.clipboard.writeText(window.location.href)
+    .then(()=>alert("Results link copied!"))
+    .catch(()=>alert("Couldn't copy. Copy manually."));
+}
+</script>
+
+</body>
+</html>

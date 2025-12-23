@@ -1,0 +1,238 @@
+/* ----------------------------- */
+/* GLOBAL RESET & BASE STYLING   */
+/* ----------------------------- */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #a8edea, #fed6e3);
+    color: #333;
+    line-height: 1.6;
+}
+
+/* Title Text */
+.title-text {
+    font-size: 42px;
+    font-weight: 700;
+    color: #4a4a4a;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+/* ----------------------------- */
+/* HEADER SECTION                */
+/* ----------------------------- */
+
+.header {
+    height: 100vh;
+    background: url('https://images.unsplash.com/photo-1523978591478-c753949ff840?auto=format&fit=crop&w=1350&q=80')
+    center/cover no-repeat;
+    position: relative;
+}
+
+.hero {
+    width: 100%;
+    height: 100%;
+    backdrop-filter: brightness(0.85);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.hero .title {
+    font-size: 3.2rem;
+    color: white;
+    text-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
+}
+
+.pi {
+    font-size: 1.2rem;
+    max-width: 700px;
+    margin-top: 15px;
+    color: #fff;
+    opacity: 0.9;
+}
+
+/* Glassmorphism Button */
+.hero-button {
+    margin-top: 25px;
+    padding: 15px 35px;
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.55);
+    backdrop-filter: blur(6px);
+    color: #333;
+    font-weight: 600;
+    border: 2px solid rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.hero-button:hover {
+    background: white;
+    transform: translateY(-3px) scale(1.05);
+}
+
+/* Pulsating animation */
+.pulsate {
+    animation: pulsate 3s ease-in-out infinite;
+}
+
+@keyframes pulsate {
+    0% { opacity: 0.4; }
+    50% { opacity: 1; }
+    100% { opacity: 0.4; }
+}
+
+/* ----------------------------- */
+/* ABOUT SECTION                 */
+/* ----------------------------- */
+
+#about {
+    padding: 60px 20px;
+}
+
+.about-center {
+    display: grid;
+    gap: 25px;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.about {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+    transition: 0.3s ease;
+}
+
+.about:hover {
+    transform: translateY(-6px);
+}
+
+.about-icon i {
+    font-size: 55px;
+    color: #6a85ff;
+    margin-bottom: 15px;
+}
+
+.about-subtitle {
+    font-size: 22px;
+    color: #555;
+    margin-bottom: 10px;
+}
+
+.about-info {
+    font-size: 15px;
+    color: #666;
+}
+
+/* ----------------------------- */
+/* MOTTO SECTION                 */
+/* ----------------------------- */
+
+.menu {
+    min-height: 350px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #fdfdfd;
+    padding: 50px 20px;
+}
+
+.menu-text-center h1 {
+    font-size: 38px;
+    color: #444;
+    margin-bottom: 15px;
+}
+
+.menu-text-center p {
+    font-size: 18px;
+    color: #666;
+}
+
+/* ----------------------------- */
+/* SOCIAL ICONS                  */
+/* ----------------------------- */
+
+#social-icons {
+    text-align: center;
+    padding: 40px 0;
+}
+
+#social-icons a {
+    font-size: 38px;
+    margin: 0 10px;
+    padding: 8px 12px;
+    transition: 0.3s ease;
+}
+
+#social-icons a:hover {
+    transform: translateY(-10px) scale(1.1);
+}
+
+.twitter { color: #1DA1F2; }
+.instagram { color: #E1306C; }
+
+/* ----------------------------- */
+/* STORIES / NUMBERS SECTION     */
+/* ----------------------------- */
+
+#numbers {
+    padding: 50px 20px;
+    display: grid;
+    gap: 25px;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+.number {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.07);
+    transition: 0.3s ease;
+}
+
+.number:hover {
+    transform: translateY(-5px);
+}
+
+.number i {
+    font-size: 50px;
+    color: #6a85ff;
+    margin-bottom: 15px;
+}
+
+.number p {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 15px;
+    color: #444;
+}
+
+.number h3 {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.6;
+}
+
+/* ----------------------------- */
+/* RESPONSIVE FIXES             */
+/* ----------------------------- */
+
+@media (max-width: 768px) {
+    .hero .title {
+        font-size: 2.4rem;
+    }
+    .hero-button {
+        padding: 12px 28px;
+    }
+}

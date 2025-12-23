@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Login • HealRoot</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+    :root{
+      --accent: #6a85ff;
+      --accent-dark: #4b61ff;
+      --text-light: #f5f7ff;
+      --card-bg: rgba(255,255,255,0.18);
+      --input-bg: rgba(255,255,255,0.95);
+    }
+
+    *{box-sizing:border-box;}
+    html,body{height:100%; margin:0; font-family:'Poppins',sans-serif;}
+
+    body{
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:20px;
+      background:
+        linear-gradient(120deg, rgba(20,20,40,0.7), rgba(30,60,110,0.7)),
+        url('https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      color: var(--text-light);
+    }
+
+    .login-box{
+      width:100%;
+      max-width:360px;
+      padding:32px;
+      background: var(--card-bg);
+      backdrop-filter: blur(14px) saturate(160%);
+      border-radius: 16px;
+      box-shadow: 0 18px 50px rgba(0,0,0,0.45);
+      text-align:center;
+      border:1px solid rgba(255,255,255,0.12);
+    }
+
+    .login-title{
+      font-size:1.8rem;
+      margin-bottom:6px;
+      font-weight:700;
+    }
+
+    .subtitle{
+      font-size:0.9rem;
+      opacity:0.85;
+      margin-bottom:24px;
+    }
+
+    .input-group{position:relative; width:100%; margin-bottom:16px;}
+
+    input[type="text"], input[type="password"]{
+      width:100%;
+      padding:14px 48px 14px 14px;
+      border-radius:12px;
+      border:none;
+      background: var(--input-bg);
+      font-size:1rem;
+      outline:none;
+      color:#222;
+      box-shadow: inset 0 1px 2px rgba(0,0,0,0.1);
+      transition:0.2s;
+    }
+
+    input:focus{
+      box-shadow:0 0 0 3px rgba(106,133,255,0.35);
+    }
+
+    .toggle-password{
+      position:absolute;
+      right:12px;
+      top:50%;
+      transform:translateY(-50%);
+      background:none;
+      border:none;
+      cursor:pointer;
+      padding:4px;
+      opacity:0.65;
+      transition:0.2s;
+    }
+    .toggle-password:hover{opacity:1;}
+
+    .login-btn{
+      width:100%;
+      padding:14px;
+      border:none;
+      border-radius:12px;
+      background: var(--accent);
+      color:white;
+      font-size:1rem;
+      font-weight:600;
+      cursor:pointer;
+      margin-top:8px;
+      transition:0.2s ease;
+    }
+    .login-btn:hover{background:var(--accent-dark); transform:translateY(-2px);}
+
+    .utility-links{
+      margin-top:20px;
+      display:flex;
+      justify-content:space-between;
+      font-size:0.85rem;
+      opacity:0.9;
+    }
+
+    .utility-links a{
+      color:#dde6ff;
+      text-decoration:none;
+      transition:0.2s;
+    }
+    .utility-links a:hover{opacity:1; text-decoration:underline;}
+
+    @media(max-width:480px){
+      .login-box{padding:24px; border-radius:14px;}
+      .login-title{font-size:1.5rem;}
+    }
+</style>
+</head>
+
+<body>
+    <div class="login-box">
+      <h1 class="login-title">Admin Login</h1>
+      <div class="subtitle">Secure Access Panel</div>
+
+      <form method="post" action="login.php">
+        <div class="input-group">
+          <input type="text" name="uname" placeholder="Username" required>
+        </div>
+
+        <div class="input-group">
+          <input type="password" name="pass" id="password" placeholder="Password" required>
+          <button type="button" class="toggle-password" id="togglePwd">
+            <svg id="eyeIcon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+            </svg>
+          </button>
+        </div>
+
+        <button type="submit" class="login-btn">Login</button>
+
+        <div class="utility-links">
+          <a href="#" onclick="forgotPassword()">Forgot Password?</a>
+          <a href="#" onclick="needHelp()">Need Help?</a>
+        </div>
+      </form>
+    </div>
+
+    <script>
+      // Show/Hide Password Toggle
+      const pwd = document.getElementById('password');
+      const btn = document.getElementById('togglePwd');
+      const eye = document.getElementById('eyeIcon');
+      let visible = false;
+
+      btn.addEventListener('click', () => {
+        visible = !visible;
+        pwd.type = visible ? 'text' : 'password';
+
+        if (visible) {
+          eye.innerHTML = "<path stroke-linecap='round' stroke-linejoin='round' d='M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.542-7a9.97 9.97 0 012.305-3.708m1.7-1.64A9.956 9.956 0 0112 5c4.478 0 8.268 2.943 9.542 7a10.05 10.05 0 01-.655 1.74M15 12a3 3 0 11-6 0 3 3 0 016 0z'/><path stroke-linecap='round' stroke-linejoin='round' d='M3 3l18 18' />";
+        } else {
+          eye.innerHTML = "<path stroke-linecap='round' stroke-linejoin='round' d='M15 12a3 3 0 11-6 0 3 3 0 016 0z'/><path stroke-linecap='round' stroke-linejoin='round' d='M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z'/>";
+        }
+      });
+
+      // Functional Forgot Password & Need Help
+      function forgotPassword(){
+        alert("Please contact the HealRoot administrator to reset your password.");
+      }
+
+      function needHelp(){
+        alert("For any technical issues, email support@healroot.com");
+      }
+    </script>
+</body>
+</html>

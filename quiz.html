@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Calm Quiz • HealRoot</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg1:#b7e8f7; --bg2:#e8d4fc;
+  --accent1:#7cfcc3; --accent2:#8fe9ff; --accent3:#ff8fa3;
+  --glass:#ffffffd8; --muted:#556; --text:#042a2b;
+}
+*{box-sizing:border-box}
+html,body{
+  margin:0;height:100%;
+  font-family:'Poppins',sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+body{
+  background:linear-gradient(115deg,var(--bg1),var(--bg2));
+  display:flex;align-items:center;justify-content:center;
+  padding:28px;color:var(--text);
+  overflow-x:hidden;
+}
+
+/* bubbles background */
+.bubbles{
+  position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;
+}
+.bubble{
+  position:absolute;border-radius:50%;filter:blur(8px);
+  opacity:.15;animation:rise linear infinite;
+}
+.b1{width:260px;height:260px;background:var(--accent1);left:6%;bottom:-160px;animation-duration:26s}
+.b2{width:160px;height:160px;background:#ffd7ef;left:72%;bottom:-140px;animation-duration:18s}
+.b3{width:220px;height:220px;background:var(--accent2);left:38%;bottom:-220px;animation-duration:28s}
+.b4{width:120px;height:120px;background:var(--accent3);left:86%;bottom:-100px;animation-duration:22s}
+
+@keyframes rise{
+  0%{transform:translateY(0) translateX(0)}
+  50%{transform:translateY(-40vh) translateX(4%)}
+  100%{transform:translateY(-80vh) translateX(-4%)}
+}
+
+/* main card */
+.panel{
+  z-index:2;width:100%;max-width:900px;padding:0 14px;text-align:center;
+}
+
+.card{
+  background:var(--glass);
+  padding:32px 28px;border-radius:18px;
+  backdrop-filter:blur(10px) saturate(160%);
+  box-shadow:0 20px 60px rgba(10,20,40,0.12);
+  animation:fadeIn .5s ease both;
+  display:none;
+}
+
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(12px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+h1{font-size:2.3rem;margin:0;font-weight:700;color:var(--text)}
+h2.sub{margin:6px 0 18px;font-size:1.05rem;color:var(--muted)}
+
+/* Progress Bar */
+.progress-row{
+  display:flex;align-items:center;gap:12px;margin-top:8px;
+}
+.progress-bar{
+  flex:1;height:12px;border-radius:999px;
+  background:rgba(255,255,255,0.6);overflow:hidden;
+}
+.progress-fill{
+  height:100%;width:0;
+  background:linear-gradient(90deg,var(--accent1),var(--accent2),var(--accent3));
+  transition:width .6s cubic-bezier(.2,.9,.3,1);
+}
+.progress-label{
+  min-width:46px;color:var(--muted);font-weight:600;font-size:.9rem;
+}
+
+/* Question Section */
+.question-box{
+  background:#ffffffaa;padding:20px;border-radius:14px;
+  margin-top:18px;box-shadow:0 12px 28px rgba(0,0,0,0.06);
+}
+.qmeta{font-size:0.95rem;color:var(--muted);margin-bottom:8px}
+.qtext{font-size:1.15rem;color:var(--text);min-height:52px}
+
+/* Answer Buttons */
+.answers{
+  display:flex;flex-direction:column;gap:12px;margin-top:18px;
+}
+.btn{
+  padding:12px 18px;border:none;border-radius:999px;cursor:pointer;
+  font-weight:700;transition:.16s;box-shadow:0 10px 22px rgba(0,0,0,0.06);
+}
+.btn:hover{transform:translateY(-4px)}
+
+.strong{background:linear-gradient(90deg,#9ef3c7,#7cfcc3);color:#042a2b}
+.agree{background:linear-gradient(90deg,#b9f0ff,#8ff4ff);color:#042a2b}
+.neutral{background:#fff;color:#123}
+.disagree{background:linear-gradient(90deg,#fff2d6,#ffd48a);color:#3b2f1f}
+.strong-disagree{background:linear-gradient(90deg,#ffd0d6,#ff8e8e);color:#3b1010}
+
+.controls{margin-top:16px}
+.back-btn{
+  background:#fff;padding:10px 16px;border-radius:999px;
+  font-weight:600;cursor:pointer;border:1px solid rgba(0,0,0,0.05);
+}
+
+/* Loader */
+.loader-wrap{
+  position:fixed;inset:0;display:flex;
+  align-items:center;justify-content:center;
+  background:rgba(255,255,255,0.35);
+  backdrop-filter:blur(4px);
+  z-index:5;
+}
+.loader{
+  width:110px;height:110px;border-radius:999px;
+  background:white;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 10px 30px rgba(10,20,40,0.12);
+}
+.spinner{
+  width:54px;height:54px;border-radius:999px;
+  border:6px solid rgba(10,20,40,0.06);
+  border-top-color:var(--accent3);
+  animation:spin 1s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+@media(max-width:600px){
+  h1{font-size:1.6rem}
+  .card{padding:20px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- bubbles -->
+<div class="bubbles">
+  <div class="bubble b1"></div>
+  <div class="bubble b2"></div>
+  <div class="bubble b3"></div>
+  <div class="bubble b4"></div>
+</div>
+
+<!-- loader -->
+<div id="loader" class="loader-wrap">
+  <div class="loader"><div class="spinner"></div></div>
+</div>
+
+<main class="panel">
+  <section class="card" id="quizCard">
+    <h1>Calm Quiz</h1>
+    <h2 class="sub">Choose the option that best matches how you feel</h2>
+
+    <div class="progress-row">
+      <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
+      <div id="progressLabel" class="progress-label">0%</div>
+    </div>
+
+    <div class="question-box">
+      <div id="questionNumber" class="qmeta">Question</div>
+      <div id="questionText" class="qtext">...</div>
+
+      <div class="answers">
+        <button class="btn strong" data-sound onclick="selectAnswer(1.0)">Strongly Agree</button>
+        <button class="btn agree" data-sound onclick="selectAnswer(0.5)">Agree</button>
+        <button class="btn neutral" data-sound onclick="selectAnswer(0.0)">Neutral / Unsure</button>
+        <button class="btn disagree" data-sound onclick="selectAnswer(-0.5)">Disagree</button>
+        <button class="btn strong-disagree" data-sound onclick="selectAnswer(-1.0)">Strongly Disagree</button>
+      </div>
+
+      <div class="controls">
+        <button id="backBtn" class="back-btn" data-sound onclick="prevQuestion()">Back</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Soft minimal tap sound -->
+<audio id="tapSound" src="data:audio/mp3;base64,//uQxAAAAAAAAAAA" preload="auto"></audio>
+
+<!-- Load questions.js EARLY + SAFELY -->
+<script src="questions.js" defer></script>
+
+<script>
+window.onload = function () {
+
+  /* Elements */
+  const loader = document.getElementById("loader");
+  const card = document.getElementById("quizCard");
+  const qtext = document.getElementById("questionText");
+  const qnum = document.getElementById("questionNumber");
+  const barFill = document.getElementById("progressFill");
+  const barLabel = document.getElementById("progressLabel");
+
+  const tap = document.getElementById("tapSound");
+
+  /* Ensure questions loaded */
+  if (!window.questions || !Array.isArray(window.questions) || window.questions.length === 0) {
+    alert("Questions failed to load.");
+    window.questions = [
+      {question:"Fallback question: I feel okay today.",effect:{econ:0,dipl:0,govt:0,scty:0}}
+    ];
+  }
+
+  const Q = window.questions;
+  const n = Q.length;
+  let idx = 0;
+  const ans = [];
+
+  setTimeout(() => {
+    loader.style.display = "none";
+    card.style.display = "block";
+    render();
+  }, 400);
+
+  function render(){
+    qnum.textContent = `Question ${idx+1} of ${n}`;
+    qtext.textContent = Q[idx].question;
+
+    const pct = Math.round((idx / n) * 100);
+    barFill.style.width = pct + "%";
+    barLabel.textContent = pct + "%";
+
+    document.getElementById("backBtn").style.display = idx === 0 ? "none" : "inline-block";
+  }
+
+  /* Sound */
+  function playTap(){
+    tap.currentTime = 0;
+    tap.volume = 0.15;
+    tap.play().catch(()=>{});
+  }
+
+  /* Answer selection */
+  window.selectAnswer = function(mult){
+    playTap();
+
+    ans[idx] = {
+      econ: mult * Number(Q[idx].effect.econ || 0),
+      dipl: mult * Number(Q[idx].effect.dipl || 0),
+      govt: mult * Number(Q[idx].effect.govt || 0),
+      scty: mult * Number(Q[idx].effect.scty || 0),
+    };
+
+    if (idx < n - 1) {
+      idx++;
+      render();
+    } else {
+      finishQuiz();
+    }
+  };
+
+  /* Back */
+  window.prevQuestion = function(){
+    playTap();
+    if (idx > 0) {
+      idx--;
+      render();
+    }
+  };
+
+  /* Finish */
+  function finishQuiz(){
+    let sum = {econ:0,dipl:0,govt:0,scty:0};
+    let max = {econ:0,dipl:0,govt:0,scty:0};
+
+    Q.forEach((q,i)=>{
+      max.econ += Math.abs(q.effect.econ);
+      max.dipl += Math.abs(q.effect.dipl);
+      max.govt += Math.abs(q.effect.govt);
+      max.scty += Math.abs(q.effect.scty);
+
+      if(ans[i]){
+        sum.econ += ans[i].econ;
+        sum.dipl += ans[i].dipl;
+        sum.govt += ans[i].govt;
+        sum.scty += ans[i].scty;
+      }
+    });
+
+    function calc(score,max){
+      return max===0 ? 50 : ((100*(max+score)/(2*max)).toFixed(1));
+    }
+
+    const params = new URLSearchParams({
+      e: calc(sum.econ,max.econ),
+      d: calc(sum.dipl,max.dipl),
+      g: calc(sum.govt,max.govt),
+      s: calc(sum.scty,max.scty)
+    });
+
+    window.location.href = "results.html?" + params.toString();
+  }
+};
+</script>
+
+</body>
+</html>

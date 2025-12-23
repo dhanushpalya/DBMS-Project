@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>HealRoot • Login</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+    :root{
+        --bg1:#b7e8f7; --bg2:#e1bee7;
+        --accent1:#7cfcc3; --accent2:#8fe9ff; --accent3:#ff8fa3;
+        --glass:#ffffffcc; --text:#042a2b; --muted:#4b5568;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0;font-family:'Poppins',sans-serif;}
+
+    body{
+        background:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat fixed;
+        min-height:100vh;
+        overflow-x:hidden;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        padding:24px;
+        position:relative;
+    }
+
+    /* BUBBLES */
+    .bubbles{
+        position:fixed;
+        inset:0;
+        z-index:0;
+        pointer-events:none;
+        overflow:hidden;
+    }
+
+    .bubble{
+        position:absolute;
+        border-radius:50%;
+        opacity:.18;
+        filter:blur(10px);
+        animation:floatUp linear infinite;
+    }
+
+    .b1{width:240px;height:240px;background:var(--accent1);left:8%;bottom:-160px;animation-duration:24s}
+    .b2{width:150px;height:150px;background:#ffd7ef;left:70%;bottom:-120px;animation-duration:20s}
+    .b3{width:200px;height:200px;background:var(--accent2);left:40%;bottom:-200px;animation-duration:28s}
+
+    @keyframes floatUp{
+        0%{transform:translateY(0) translateX(0)}
+        50%{transform:translateY(-35vh) translateX(4%)}
+        100%{transform:translateY(-80vh) translateX(-4%)}
+    }
+
+    /* LOGIN GLASS CARD */
+    .container{
+        z-index:2;
+        width:100%;
+        max-width:420px;
+        background:var(--glass);
+        padding:34px 32px;
+        border-radius:18px;
+        backdrop-filter:blur(14px) saturate(160%);
+        box-shadow:0 18px 50px rgba(10,20,40,0.18);
+        animation:fadeIn .6s ease both;
+    }
+
+    @keyframes fadeIn{
+        from{opacity:0;transform:translateY(14px)}
+        to{opacity:1;transform:translateY(0)}
+    }
+
+    h1{
+        text-align:center;
+        margin-bottom:20px;
+        color:var(--text);
+        font-weight:700;
+        font-size:2rem;
+        text-shadow:0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    .input-field{margin-bottom:18px;}
+    label{display:block;margin-bottom:6px;color:var(--muted);font-weight:500;font-size:0.9rem}
+
+    input{
+        width:100%;
+        padding:12px 14px;
+        border-radius:12px;
+        border:1px solid #d4d8dd;
+        background:white;
+        font-size:1rem;
+        transition:0.25s;
+    }
+
+    input:focus{
+        border-color:var(--accent2);
+        box-shadow:0 0 0 4px rgba(143,233,255,0.3);
+    }
+
+    /* BUTTON */
+    .btn{
+        width:100%;
+        padding:14px;
+        border:none;
+        border-radius:12px;
+        background:linear-gradient(90deg,var(--accent1),var(--accent3));
+        color:#042a2b;
+        font-weight:700;
+        font-size:1rem;
+        cursor:pointer;
+        transition:0.3s ease;
+        box-shadow:0 10px 20px rgba(0,0,0,0.12);
+    }
+
+    .btn:hover{
+        transform:translateY(-3px);
+        box-shadow:0 16px 30px rgba(0,0,0,0.16);
+    }
+
+    /* LINKS */
+    .links{
+        margin-top:22px;
+        text-align:center;
+        display:flex;
+        flex-direction:column;
+        gap:10px;
+    }
+
+    .links a{
+        color:#042a2b;
+        text-decoration:none;
+        font-weight:600;
+        transition:0.2s;
+    }
+
+    .links a:hover{color:var(--accent2)}
+</style>
+</head>
+
+<body>
+
+<!-- Background bubbles -->
+<div class="bubbles">
+    <div class="bubble b1"></div>
+    <div class="bubble b2"></div>
+    <div class="bubble b3"></div>
+</div>
+
+<!-- LOGIN CARD -->
+<div class="container">
+    <h1>Login</h1>
+
+    <form method="post" action="userlogincheck.php">
+
+        <div class="input-field">
+            <label>Username</label>
+            <input type="text" name="unamev" placeholder="Enter your username" required>
+        </div>
+
+        <div class="input-field">
+            <label>Password</label>
+        <div style="position:relative; width:100%; margin-top:6px;">
+            <input type="password" id="passwordInput" name="passv" placeholder="Enter your password" required style="padding-right:42px; width:100%; border-radius:12px;">
+            <span id="togglePassword" style="position:absolute; right:14px; top:50%; transform:translateY(-50%); cursor:pointer; font-size:18px; color:#4b5568; user-select:none;">👁️</span>
+        </div>
+    </div>
+
+        <button type="submit" class="btn">Login</button>
+    </form>
+
+    <div class="links" style="margin-top:20px; display:flex; flex-direction:column; gap:12px;">
+        <a href="#" style="font-size:0.8rem; opacity:0.75;" onclick="alert('Password reset option coming soon.')">Forgot Password?</a>
+        <a href="#" style="font-size:0.8rem; opacity:0.75;" onclick="alert('Help section coming soon.')">Need Help?</a>
+
+        <div style="background:white; padding:12px; border-radius:12px; box-shadow:0 6px 14px rgba(0,0,0,0.1);">
+            <a href="usersignup.php" style="font-size:0.9rem; color:#042a2b; font-weight:600; text-decoration:none;">Create Account</a>
+        </div>
+
+        <div style="background:white; padding:12px; border-radius:12px; box-shadow:0 6px 14px rgba(0,0,0,0.1);">
+            <a href="adminindex.html" style="font-size:0.9rem; color:#042a2b; font-weight:600; text-decoration:none;">Admin Login</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    const toggle = document.getElementById('togglePassword');
+    const pass = document.getElementById('passwordInput');
+
+    if(toggle){
+        toggle.addEventListener('click', ()=>{
+            if(pass.type === 'password'){
+                pass.type = 'text';
+                toggle.textContent = '🙈';
+            } else {
+                pass.type = 'password';
+                toggle.textContent = '👁️';
+            }
+        });
+    }
+</script>
+<script>
+    const toggle = document.getElementById('togglePassword');
+    const pass = document.getElementById('passwordInput');
+
+    if(toggle){
+        toggle.addEventListener('click', ()=>{
+            if(pass.type === 'password'){
+                pass.type = 'text';
+                toggle.textContent = '🙈';
+            } else {
+                pass.type = 'password';
+                toggle.textContent = '👁️';
+            }
+        });
+    }
+</script>
+<script>
+    const toggle = document.getElementById('togglePassword');
+    const pass = document.getElementById('passwordInput');
+
+    if(toggle){
+        toggle.addEventListener('click', ()=>{
+            if(pass.type === 'password'){
+                pass.type = 'text';
+                toggle.textContent = '🙈';
+            } else {
+                pass.type = 'password';
+                toggle.textContent = '👁️';
+            }
+        });
+    }
+</script>
+</body>
+</html>
